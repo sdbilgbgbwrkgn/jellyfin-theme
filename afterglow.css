@@ -1,0 +1,224 @@
+/*
+ * Afterglow • 1.0 • for Jellyfin Web 12.4
+ * Standalone CSS. No JavaScript, external assets, fonts or API keys.
+ * Upload this file to the root of a public GitHub repo on main.
+ * At the very top of Dashboard > Branding > Custom CSS, use
+ * @import url("https://cdn.jsdelivr.net/gh/YOUR-USERNAME/afterglow@main/afterglow.css");
+ *
+ * For the large artwork at the top, move Continue Watching to the first
+ * Home screen section in your user settings. The row needs an in-progress
+ * video. The first eligible landscape row gets the treatment automatically.
+ * Remove the import to uninstall. Disable the old Afterglow userscript.
+ */
+
+:root {
+  --ag-night: #0d111c;
+  --ag-surface: #181e2b;
+  --ag-ink: #f7f8fc;
+  --ag-soft: #bec5d4;
+  --ag-warm: #ffc79b;
+  --ag-radius: clamp(10px, 0.9vw, 18px);
+  --ag-feature-width: 90vw;
+  --ag-feature-height: clamp(320px, min(47vw, 63vh), 860px);
+  --ag-inset: clamp(22px, 3.5vw, 78px);
+}
+
+/* Keep styling local to Home. Avoid the player, settings and admin views. */
+#indexPage:not(.hide) #homeTab,
+#indexPage:not(.hide) .homeSectionsContainer {
+  background-color: var(--ag-night) !important;
+  color: var(--ag-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#homeTab .homeSectionsContainer {
+  background-image: radial-gradient(ellipse 68vw 42vh at 72% 0%, #27334a66, transparent);
+  padding-block-end: 3rem;
+}
+
+/* Modern and classic web navigation. Keep all native tabs and actions. */
+body:has(#indexPage:not(.hide) #homeTab:not(.hide)) :is(.MuiAppBar-root, .skinHeader) {
+  color: var(--ag-ink) !important;
+  background: linear-gradient(105deg, #101623f5, #161c2ce8) !important;
+  box-shadow: 0 1px 0 #ffffff0d !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+body:has(#indexPage:not(.hide) #homeTab:not(.hide)) :is(.MuiAppBar-root, .skinHeader)
+:is(.MuiIconButton-root, .headerButton) {
+  color: var(--ag-ink);
+  background-color: #ffffff0e;
+  border-radius: 50%;
+}
+body:has(#indexPage:not(.hide) #homeTab:not(.hide)) :is(.MuiAppBar-root, .skinHeader)
+:is(.MuiTab-root.Mui-selected, a[aria-current="page"], .emby-tab-button-active) {
+  background-color: #ffffff19 !important;
+  color: white !important;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px #ffffff0a;
+}
+
+/* Library shelves */
+#homeTab .sectionTitle {
+  font-size: clamp(1.2rem, 1.62vw, 2rem);
+  font-weight: 610;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  color: var(--ag-ink);
+}
+#homeTab .sectionTitleTextButton { color: var(--ag-soft); }
+#homeTab .sectionTitleTextButton:hover { color: white; }
+#homeTab .sectionTitleContainer { margin-block-end: .35rem; }
+#homeTab .card:not(.personCard, .circleCard)
+:is(.cardScalable, .cardPadder, .cardImageContainer, .cardOverlayContainer, .blurhash-canvas) {
+  border-radius: var(--ag-radius) !important;
+}
+#homeTab .cardScalable {
+  background-color: var(--ag-surface);
+  overflow: hidden;
+  box-shadow: 0 3px 16px #04070e24;
+}
+#homeTab .cardText { color: var(--ag-ink); font-weight: 500; }
+#homeTab .cardText-first { padding-top: .45em; }
+#homeTab .cardText-secondary { color: var(--ag-soft); font-weight: 400; }
+#homeTab .itemProgressBar { background-color: #ffffff3b; border-radius: 999px; }
+#homeTab .itemProgressBarForeground { background: var(--ag-warm) !important; }
+#homeTab .cardOverlayContainer {
+  background: linear-gradient(0deg, #030713aa, #080c1640 65%, #080c161a);
+}
+#homeTab .cardOverlayContainer > .cardOverlayFab-primary {
+  color: #10131a !important;
+  background: #fafbff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 3px 18px #02051244;
+}
+#homeTab .cardOverlayFab-primary .cardOverlayButtonIcon { color: inherit !important; }
+#homeTab .cardOverlayContainer > .cardOverlayFab-primary:hover {
+  background: var(--ag-warm) !important;
+  transform: none;
+}
+#homeTab :is(.emby-scrollbuttons, .sectionTitleContainer) button:not(.sectionTitleTextButton) {
+  color: var(--ag-ink);
+  background-color: #ffffff0d;
+  border-radius: 99px;
+}
+#homeTab :is(a, button, .card):focus-visible {
+  outline: 3px solid var(--ag-warm) !important;
+  outline-offset: 2px;
+}
+#homeTab .card:focus-within .cardScalable { box-shadow: inset 0 0 0 2px #fff9; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #homeTab .cardScalable { transition: box-shadow .2s ease; }
+  #homeTab .card:hover .cardScalable {
+    box-shadow: 0 0 0 2px #ffffff6b, 0 8px 20px #02051255;
+  }
+}
+
+/*
+ * Featured shelf. Only match the first section containing horizontal
+ * video cards. Library folders, portrait grids and music are left alone.
+ * Existing images, titles, links, menus and resume actions remain native.
+ * Without :has() and nesting support, the shelf styling above still works.
+ */
+@supports selector(:has(*)) and selector(&) {
+  #homeTab .homeSectionsContainer > :nth-child(1 of
+    :has(.scrollSlider > :is(.overflowBackdropCard, .backdropCard):is([data-type="Movie" i], [data-type="Episode" i], [data-type="Series" i]))
+  ) {
+    & .scrollSlider > :is(.overflowBackdropCard, .backdropCard):is([data-type="Movie" i], [data-type="Episode" i], [data-type="Series" i]) {
+      --ag-title-size: clamp(1.55rem, 3.35vw, 4.2rem);
+      width: var(--ag-feature-width) !important;
+      flex: 0 0 var(--ag-feature-width) !important;
+      max-width: none !important;
+      --ag-radius: clamp(16px, 1.45vw, 28px);
+
+      & .cardBox {
+        position: relative;
+        padding-block-end: 0;
+        background: transparent;
+        margin-inline-end: clamp(10px, 1.3vw, 26px);
+      }
+      & .cardScalable {
+        position: relative;
+        isolation: isolate;
+        height: var(--ag-feature-height);
+      }
+      & .cardScalable > :is(.cardPadder-overflowBackdrop,.cardPadder-backdrop) {
+        height: 100% !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box;
+      }
+      & .cardImageContainer {
+        background-position: 60% 38% !important;
+        background-size: cover !important;
+      }
+      & .cardImageContainer::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        background:
+          linear-gradient(0deg, #080d19eb, #080d1966 31%, transparent 67%),
+          linear-gradient(90deg, #070b16bd, #070b1666 34%, transparent 76%);
+      }
+      & .cardOverlayContainer {
+        background: transparent !important;
+        opacity: 1 !important;
+      }
+      & .cardOverlayContainer > .cardOverlayFab-primary {
+        top: auto !important;
+        bottom: 1.35rem !important;
+        left: var(--ag-inset) !important;
+        margin: 0 !important;
+        height: 2.75rem !important;
+        width: 4.75rem !important;
+        opacity: 1 !important;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+      }
+      & .cardBox > .cardText:where(:not(.cardText + .cardText + .cardText)) {
+        position: absolute;
+        inset-inline-start: var(--ag-inset);
+        bottom: 6.2rem;
+        width: min(78%, 48rem);
+        max-width: calc(100% - 2 * var(--ag-inset));
+        color: #fff;
+        font-size: var(--ag-title-size);
+        line-height: 1.2;
+        letter-spacing: -.035em;
+        font-weight: 700;
+        text-align: start;
+        padding: 0;
+        margin: 0;
+        text-shadow: 0 2px 14px #05091899;
+        z-index: 2;
+        pointer-events: none;
+      }
+      & .cardBox > .cardText + .cardText:where(:not(.cardText + .cardText + .cardText)) {
+        bottom: 4.5rem;
+        font-size: clamp(.86rem, 1.1vw, 1.15rem);
+        color: #e0e4ef;
+        letter-spacing: 0;
+        font-weight: 500;
+      }
+      & .cardBox > .cardText :is(a, button) {
+        pointer-events: auto;
+        color: inherit;
+        text-align: start;
+      }
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --ag-feature-height: clamp(238px, 66vw, 350px);
+    --ag-feature-width: 93vw;
+    --ag-inset: 16px;
+  }
+  #homeTab .sectionTitle { font-size: 1.2rem; }
+}
+@media (forced-colors: active) {
+  #homeTab .cardText { background-color: Canvas; color: CanvasText !important; }
+}
